@@ -228,7 +228,7 @@
             <button id="shuffle-button" class="button button-secondary">Shuffle Puzzle</button>
             <a href="index.html" class="button button-tertiary">Back to Homepage</a>
         </div>
-        <div id="feedback-message" class="feedback-message">Click adjacent letters to start, then continue in a straight line.</div>
+        <div id="feedback-message" class="feedback-message">Drag to select letters in a straight line.</div>
     </div>
 
     <script>
@@ -328,73 +328,99 @@
             const NUM_PUZZLES = CATEGORY_NAMES.length;
             const FILLER_CHARS = 'abcdefghijklmnopqrstuvwxyz';
             const GRID_SIZE = 15;
+            const WORDS_PER_PUZZLE = 10;
 
             let allPuzzles = [];
             let currentPuzzleIndex = 0;
+            let isDragging = false;
 
             let currentPuzzleState = {};
 
             /**
+             * Selects a random subset of words from a given array.
+             * @param {Array<Object>} words - The full list of words to choose from.
+             * @param {number} count - The number of words to select.
+             * @returns {Array<Object>} A new array containing the random subset of words.
+             */
+            const selectRandomWords = (words, count) => {
+                const shuffled = [...words].sort(() => 0.5 - Math.random());
+                return shuffled.slice(0, count);
+            };
+
+            /**
              * Generates a new word search board for a given list of words.
+             * It will retry until all words are successfully placed.
              * @param {Array<Object>} words - The list of words to place on the board.
              * @returns {{grid: string[][], placedWords: Array<Object>}} The generated grid and the list of placed words with their paths.
              */
             const generateBoard = (words) => {
-                const grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(''));
-                const placedWords = [];
-                const shuffledWords = [...words].sort(() => Math.random() - 0.5);
-                
+                let grid, placedWords;
+                let attempts = 0;
+                const maxAttempts = 500; // Added a safety break to avoid infinite loops
                 const directions = [
                     { x: 1, y: 0 }, { x: 0, y: 1 }, { x: 1, y: 1 }, { x: 1, y: -1 },
                     { x: -1, y: 0 }, { x: 0, y: -1 }, { x: -1, y: -1 }, { x: -1, y: 1 },
                 ];
 
-                shuffledWords.forEach(word => {
-                    const pinyin = word.pinyin;
-                    for (let attempts = 0; attempts < 50; attempts++) {
-                        const direction = directions[Math.floor(Math.random() * directions.length)];
-                        const startX = Math.floor(Math.random() * GRID_SIZE);
-                        const startY = Math.floor(Math.random() * GRID_SIZE);
-                        let fits = true;
-                        let path = [];
+                while (true) {
+                    grid = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(''));
+                    placedWords = [];
+                    const shuffledWords = [...words].sort(() => Math.random() - 0.5);
 
-                        if (startX + direction.x * (pinyin.length - 1) >= GRID_SIZE ||
-                            startX + direction.x * (pinyin.length - 1) < 0 ||
-                            startY + direction.y * (pinyin.length - 1) >= GRID_SIZE ||
-                            startY + direction.y * (pinyin.length - 1) < 0) {
-                            fits = false;
-                        }
+                    shuffledWords.forEach(word => {
+                        const pinyin = word.pinyin;
+                        for (let wordAttempts = 0; wordAttempts < 50; wordAttempts++) {
+                            const direction = directions[Math.floor(Math.random() * directions.length)];
+                            const startX = Math.floor(Math.random() * GRID_SIZE);
+                            const startY = Math.floor(Math.random() * GRID_SIZE);
+                            let fits = true;
+                            let path = [];
 
-                        if (fits) {
-                            for (let i = 0; i < pinyin.length; i++) {
-                                const char = pinyin[i];
-                                const newX = startX + direction.x * i;
-                                const newY = startY + direction.y * i;
-                                if (grid[newY][newX] !== '' && grid[newY][newX] !== char) {
-                                    fits = false;
-                                    break;
+                            if (startX + direction.x * (pinyin.length - 1) >= GRID_SIZE ||
+                                startX + direction.x * (pinyin.length - 1) < 0 ||
+                                startY + direction.y * (pinyin.length - 1) >= GRID_SIZE ||
+                                startY + direction.y * (pinyin.length - 1) < 0) {
+                                fits = false;
+                            }
+
+                            if (fits) {
+                                for (let i = 0; i < pinyin.length; i++) {
+                                    const char = pinyin[i];
+                                    const newX = startX + direction.x * i;
+                                    const newY = startY + direction.y * i;
+                                    if (grid[newY][newX] !== '' && grid[newY][newX] !== char) {
+                                        fits = false;
+                                        break;
+                                    }
+                                    path.push({ x: newX, y: newY });
                                 }
-                                path.push({ x: newX, y: newY });
                             }
-                        }
 
-                        if (fits) {
-                            for (let i = 0; i < pinyin.length; i++) {
-                                const char = pinyin[i];
-                                const newX = startX + direction.x * i;
-                                const newY = startY + direction.y * i;
-                                grid[newY][newX] = char;
+                            if (fits) {
+                                for (let i = 0; i < pinyin.length; i++) {
+                                    const char = pinyin[i];
+                                    const newX = startX + direction.x * i;
+                                    const newY = startY + direction.y * i;
+                                    grid[newY][newX] = char;
+                                }
+                                placedWords.push({
+                                    hanzi: word.hanzi,
+                                    pinyin: word.pinyin,
+                                    path: path
+                                });
+                                break;
                             }
-                            placedWords.push({
-                                hanzi: word.hanzi,
-                                pinyin: word.pinyin,
-                                path: path
-                            });
-                            break;
                         }
+                    });
+
+                    // If all words were placed, break the loop
+                    if (placedWords.length === words.length || attempts > maxAttempts) {
+                        break;
                     }
-                });
+                    attempts++;
+                }
 
+                // Fill remaining empty cells with random letters
                 for (let y = 0; y < GRID_SIZE; y++) {
                     for (let x = 0; x < GRID_SIZE; x++) {
                         if (grid[y][x] === '') {
@@ -411,7 +437,7 @@
             const generateAllPuzzles = () => {
                 allPuzzles = [];
                 CATEGORY_NAMES.forEach(categoryName => {
-                    const wordsForCategory = CATEGORIES[categoryName];
+                    const wordsForCategory = selectRandomWords(CATEGORIES[categoryName], WORDS_PER_PUZZLE);
                     const newBoard = generateBoard(wordsForCategory);
                     allPuzzles.push({
                         ...newBoard,
@@ -430,7 +456,7 @@
              */
             const shuffleCurrentPuzzle = () => {
                 const currentCategory = CATEGORY_NAMES[currentPuzzleIndex];
-                const wordsForCategory = CATEGORIES[currentCategory];
+                const wordsForCategory = selectRandomWords(CATEGORIES[currentCategory], WORDS_PER_PUZZLE);
                 const newBoard = generateBoard(wordsForCategory);
                 allPuzzles[currentPuzzleIndex] = {
                     ...newBoard,
@@ -448,7 +474,7 @@
              */
             const loadPuzzle = (index) => {
                 currentPuzzleState = allPuzzles[index];
-                feedbackMessageElement.textContent = currentPuzzleState.isGameWon ? "Puzzle Complete!" : "Click adjacent letters to start, then continue in a straight line.";
+                feedbackMessageElement.textContent = currentPuzzleState.isGameWon ? "Puzzle Complete!" : "Drag to select letters in a straight line.";
                 feedbackMessageElement.classList.remove('success', 'error');
                 if (currentPuzzleState.isGameWon) {
                     feedbackMessageElement.classList.add('success');
@@ -533,10 +559,16 @@
                         currentPuzzleState.isGameWon = true;
                         feedbackMessageElement.textContent = "Congratulations! You've found all the words!";
                     }
-
-                    // Clear selection and update UI after checking
-                    currentPuzzleState.selectedCells = [];
+                    
+                } else {
+                    feedbackMessageElement.textContent = `That's not a word! Try again.`;
+                    feedbackMessageElement.classList.remove('success');
+                    feedbackMessageElement.classList.add('error');
                 }
+
+                // Clear selection and update UI after checking
+                currentPuzzleState.selectedCells = [];
+                updateUI();
             };
             
             /**
@@ -561,61 +593,83 @@
                 rightArrow.classList.toggle('disabled', currentPuzzleIndex === NUM_PUZZLES - 1);
             };
 
-            // ---- New Click-based Selection Event Handler ----
-            gameGrid.addEventListener('click', (event) => {
+            // ---- New Drag-based Selection Event Handler ----
+            gameGrid.addEventListener('mousedown', (event) => {
                 if (currentPuzzleState.isGameWon) return;
 
                 const cellElement = event.target.closest('.grid-cell');
-                if (!cellElement || cellElement.classList.contains('found-word')) return;
+                if (!cellElement || cellElement.classList.contains('found-word')) {
+                    isDragging = false;
+                    return;
+                }
                 
+                isDragging = true;
+                currentPuzzleState.selectedCells = [];
                 const clickedCell = { 
                     x: parseInt(cellElement.dataset.x), 
                     y: parseInt(cellElement.dataset.y) 
                 };
+                currentPuzzleState.selectedCells.push(clickedCell);
+                updateUI();
 
-                const { selectedCells } = currentPuzzleState;
+                // Prevent default drag behavior
+                event.preventDefault();
+            });
+
+            gameGrid.addEventListener('mouseover', (event) => {
+                if (!isDragging || currentPuzzleState.isGameWon) return;
                 
-                if (selectedCells.length === 0) {
-                    // Start a new selection
-                    selectedCells.push(clickedCell);
+                const cellElement = event.target.closest('.grid-cell');
+                if (!cellElement) return;
+
+                const newCell = { 
+                    x: parseInt(cellElement.dataset.x), 
+                    y: parseInt(cellElement.dataset.y) 
+                };
+                const { selectedCells } = currentPuzzleState;
+                const lastSelectedCell = selectedCells[selectedCells.length - 1];
+
+                // Check for duplicate or non-adjacent cell
+                const isAlreadySelected = selectedCells.some(c => c.x === newCell.x && c.y === newCell.y);
+                if (isAlreadySelected || !isAdjacent(newCell, lastSelectedCell)) {
+                    // Do not add this cell if it's already in the selection or not adjacent
+                    return;
+                }
+
+                if (selectedCells.length === 1) {
+                    // This is the second cell, establish the direction
+                    selectedCells.push(newCell);
                 } else {
-                    const lastSelectedCell = selectedCells[selectedCells.length - 1];
+                    // Check if the new cell continues the established direction
+                    const secondToLast = selectedCells[selectedCells.length - 2];
+                    const directionX = Math.sign(lastSelectedCell.x - secondToLast.x);
+                    const directionY = Math.sign(lastSelectedCell.y - secondToLast.y);
 
-                    // If the clicked cell is already in the selection, it's a deselect or a clear
-                    const isAlreadySelected = selectedCells.some(c => c.x === clickedCell.x && c.y === clickedCell.y);
+                    const newDirectionX = Math.sign(newCell.x - lastSelectedCell.x);
+                    const newDirectionY = Math.sign(newCell.y - lastSelectedCell.y);
                     
-                    if (isAlreadySelected) {
-                        // Clear selection if re-clicking a part of it.
-                         currentPuzzleState.selectedCells = [];
-                    } else if (isAdjacent(clickedCell, lastSelectedCell)) {
-                        if (selectedCells.length === 1) {
-                            // This is the second click, it establishes the direction
-                            selectedCells.push(clickedCell);
-                        } else {
-                            // Check if the new click continues the established direction
-                            const secondToLast = selectedCells[selectedCells.length - 2];
-                            const directionX = Math.sign(lastSelectedCell.x - secondToLast.x);
-                            const directionY = Math.sign(lastSelectedCell.y - secondToLast.y);
-
-                            const newDirectionX = Math.sign(clickedCell.x - lastSelectedCell.x);
-                            const newDirectionY = Math.sign(clickedCell.y - lastSelectedCell.y);
-                            
-                            if (directionX === newDirectionX && directionY === newDirectionY) {
-                                // Continues the same direction, add it
-                                selectedCells.push(clickedCell);
-                            } else {
-                                // Direction changed, clear and start new
-                                currentPuzzleState.selectedCells = [clickedCell];
-                            }
-                        }
+                    if (directionX === newDirectionX && directionY === newDirectionY) {
+                        selectedCells.push(newCell);
                     } else {
-                        // Not adjacent, clear and start new
-                        currentPuzzleState.selectedCells = [clickedCell];
+                        // If direction changes, do not add the cell
+                        return;
                     }
                 }
-                
-                checkForWord();
                 updateUI();
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    checkForWord();
+                }
+            });
+
+            // Prevent text selection on the whole page during drag
+            document.addEventListener('selectstart', (e) => {
+                if (isDragging) {
+                    e.preventDefault();
+                }
             });
 
             // Other Event Listeners

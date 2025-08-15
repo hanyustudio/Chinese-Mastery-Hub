@@ -8,10 +8,12 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts - Inter for a clean look -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #1a202c;
+            background-color: #1a202c; /* Darker background */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -20,166 +22,75 @@
             padding: 20px;
             box-sizing: border-box;
         }
-        .app-container {
-            background-color: #ffffff;
-            border-radius: 1.5rem;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            padding: 2.5rem;
-            width: 100%;
-            max-width: 700px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        .category-button {
-            background-color: #e53e3e;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.75rem;
-            font-weight: 600;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        .category-button:hover {
-            background-color: #c53030;
-            transform: translateY(-2px);
-        }
-        .category-button:active {
-            transform: translateY(0);
-            box-shadow: none;
-        }
-        .category-button.selected {
-            background-color: #2d3748;
-            color: white;
-        }
-        .word-display {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1a202c;
-            margin-bottom: 1rem;
-        }
-        .pinyin-display {
-            font-size: 1.25rem;
-            color: #4a5568;
-            margin-bottom: 1.5rem;
-        }
-        input[type="text"] {
-            padding: 0.75rem 1rem;
-            border: 2px solid #a0aec0;
-            border-radius: 0.75rem;
-            font-size: 1.25rem;
-            text-align: center;
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-        .quiz-buttons button {
-            background-color: #2d3748;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.75rem;
-            font-weight: 600;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        .quiz-buttons button:hover {
-            background-color: #1a202c;
-            transform: translateY(-2px);
-        }
-        .quiz-buttons button:active {
-            transform: translateY(0);
-            box-shadow: none;
-        }
-        .quiz-buttons button:disabled {
-            background-color: #cbd5e1;
-            color: #718096;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-        .feedback-message {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-top: 1rem;
-        }
         .feedback-message.correct {
-            color: #38a169;
+            color: #48bb78; /* Tailwind's green-500 */
         }
         .feedback-message.incorrect {
-            color: #e53e3e;
+            color: #e53e3e; /* Tailwind's red-500 */
         }
-        .feedback-message.info {
-            color: #3182ce;
-        }
-        .score-display {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #4a5568;
-            margin-top: 1rem;
-        }
-        .correct-answer-display {
-            font-size: 1.25rem;
-            color: #e53e3e;
-            font-weight: 500;
-            margin-top: 0.5rem;
-        }
-        .home-button {
-            background-color: #e53e3e;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.75rem;
-            font-weight: 600;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-top: 1.5rem;
-        }
-        .home-button:hover {
-            background-color: #c53030;
-            transform: translateY(-2px);
-        }
-        .home-button:active {
-            transform: translateY(0);
-            box-shadow: none;
+        .feedback-message.warning {
+            color: #f6ad55; /* Tailwind's yellow-500 */
         }
     </style>
 </head>
-<body>
-    <div class="app-container">
+<body class="bg-gray-900">
+    <div class="app-container bg-gray-800 rounded-3xl shadow-xl p-8 md:p-12 w-full max-w-2xl text-center flex flex-col items-center">
         <!-- Main Quiz Content -->
-        <h1 class="text-5xl font-extrabold text-center text-gray-900 mb-6">Vocabulary Quiz</h1>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-red-400 mb-6">Vocabulary Quiz</h1>
         
         <!-- Category Selection -->
-        <div id="category-selection" class="flex flex-col justify-center gap-4 mb-8">
-            <p class="text-xl text-gray-700 mb-4">Choose a category to start the quiz:</p>
-            <div class="flex flex-wrap justify-center gap-4 mb-8 category-buttons">
-                <button class="category-button" data-category="fruits">Fruits</button>
-                <button class="category-button" data-category="bodyParts">Body Parts</button>
-                <button class="category-button" data-category="farmAnimals">Farm Animals</button>
-                <button class="category-button" data-category="animals">Animals</button>
-                <button class="category-button" data-category="foods">Foods</button>
-                <button class="category-button" data-category="houseItems">House Items</button>
+        <div id="category-selection" class="flex flex-col items-center gap-6 w-full">
+            <p class="text-lg md:text-xl text-gray-300 font-medium mb-4">Choose a category to start:</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 w-full">
+                <!-- Category Buttons -->
+                <button class="category-button bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg transform hover:scale-105 transition-transform" data-category="fruits">
+                    <i class="fas fa-apple-alt mr-2"></i>Fruits
+                </button>
+                <button class="category-button bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg transform hover:scale-105 transition-transform" data-category="bodyParts">
+                    <i class="fas fa-hand-paper mr-2"></i>Body Parts
+                </button>
+                <button class="category-button bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg transform hover:scale-105 transition-transform" data-category="farmAnimals">
+                    <i class="fas fa-cow mr-2"></i>Farm Animals
+                </button>
+                <button class="category-button bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg transform hover:scale-105 transition-transform" data-category="animals">
+                    <i class="fas fa-paw mr-2"></i>Animals
+                </button>
+                <button class="category-button bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg transform hover:scale-105 transition-transform" data-category="foods">
+                    <i class="fas fa-utensils mr-2"></i>Foods
+                </button>
+                <button class="category-button bg-red-600 hover:bg-red-700 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg transform hover:scale-105 transition-transform" data-category="houseItems">
+                    <i class="fas fa-home mr-2"></i>House Items
+                </button>
             </div>
         </div>
 
         <!-- Quiz Area -->
-        <div id="quiz-area" class="flex flex-col items-center text-center hidden">
-            <h2 class="text-4xl font-bold text-gray-900 mb-6">Quiz</h2>
-            <div class="word-display" id="english-word"></div>
-            <div class="pinyin-display" id="pinyin-hint"></div>
-            <input type="text" id="chinese-input" placeholder="Type Chinese characters or Pinyin here..." autocomplete="off">
-            <div class="quiz-buttons flex justify-center gap-4 mt-4">
-                <button id="check-button" class="bg-blue-500 text-white font-bold py-2 px-4 rounded-lg">Check Answer</button>
-                <button id="next-button" disabled class="bg-gray-400 text-white font-bold py-2 px-4 rounded-lg">Next Word</button>
+        <div id="quiz-area" class="flex flex-col items-center text-center hidden w-full">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-200 mb-8"></h2>
+            
+            <div class="word-card bg-gray-700 rounded-xl p-8 shadow-md mb-6 w-full max-w-sm">
+                <div class="word-display text-4xl md:text-5xl font-bold text-white mb-2" id="english-word"></div>
+                <!-- Pinyin hint is hidden by default -->
+                <div class="pinyin-display text-lg md:text-xl text-gray-400 font-medium" id="pinyin-hint"></div>
             </div>
-            <div id="feedback-message" class="feedback-message mt-4"></div>
-            <div id="correct-answer-display" class="correct-answer-display"></div>
-            <div id="score-display" class="score-display mt-4">Score: 0 / 0</div>
-            <button id="quiz-back-to-categories-button" class="home-button">Back to Categories</button>
+
+            <input type="text" id="chinese-input" placeholder="Type Chinese characters or Pinyin here..." autocomplete="off" class="w-full max-w-md px-5 py-3 text-lg rounded-xl bg-gray-700 text-white border-2 border-gray-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 mb-4">
+            
+            <div id="feedback-message" class="feedback-message text-2xl font-bold mt-4"></div>
+            <div id="correct-answer-display" class="correct-answer-display text-xl text-red-400 font-semibold mt-2"></div>
+            
+            <div class="quiz-buttons flex flex-row justify-center gap-4 mt-8 w-full">
+                <!-- Buttons are styled dynamically by JS now -->
+                <button id="check-button" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-3 px-6 rounded-xl shadow-md transform hover:scale-105 transition-transform">Check Answer</button>
+                <button id="next-button" disabled class="bg-gray-700 text-gray-500 font-bold py-3 px-6 rounded-xl shadow-md cursor-not-allowed">Next Word</button>
+            </div>
+            
+            <div id="score-display" class="score-display text-lg font-semibold text-gray-400 mt-6">Score: 0 / 0</div>
+
+            <button id="quiz-back-to-categories-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl shadow-md mt-8 transform hover:scale-105 transition-transform">Back to Categories</button>
         </div>
         
-        <a href="index.html" class="home-button self-center">Back to Home</a>
+        <a href="index.html" class="home-button bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl shadow-md mt-8 transform hover:scale-105 transition-transform">Back to Home</a>
     </div>
 
     <script>
@@ -201,12 +112,7 @@
                 { english: "Cherry", chinese: "樱桃", pinyin: "yīngtáo" },
                 { english: "Grape", chinese: "葡萄", pinyin: "pútáo" },
                 { english: "Peach", chinese: "桃子", pinyin: "táozi" },
-                { english: "Plum", chinese: "李子", pinyin: "lǐzi" },
-                { english: "Coconut", chinese: "椰子", pinyin: "yēzi" },
-                { english: "Pomegranate", chinese: "石榴", pinyin: "shíliú" },
-                { english: "Papaya", chinese: "木瓜", pinyin: "mùguā" },
-                { english: "Kiwi", chinese: "猕猴桃", pinyin: "míhóutáo" },
-                { english: "Avocado", chinese: "牛油果", pinyin: "niúyóuguǒ" }
+                { english: "Plum", chinese: "李子", pinyin: "lǐzi" }
             ],
             bodyParts: [
                 { english: "Face", chinese: "脸", pinyin: "liǎn" },
@@ -224,23 +130,7 @@
                 { english: "Elbow", chinese: "肘", pinyin: "zhǒu" },
                 { english: "Neck", chinese: "脖子", pinyin: "bózi" },
                 { english: "Arm", chinese: "胳膊", pinyin: "gēbo" },
-                { english: "Finger", chinese: "手指", pinyin: "shǒuzhǐ" },
-                { english: "Hand", chinese: "手", pinyin: "shǒu" },
-                { english: "Foot", chinese: "脚", pinyin: "jiǎo" },
-                { english: "Toe", chinese: "脚趾", pinyin: "jiǎozhǐ" },
-                { english: "Leg", chinese: "腿", pinyin: "tuǐ" },
-                { english: "Knee", chinese: "膝盖", pinyin: "xīgài" },
-                { english: "Shoulder", chinese: "肩膀", pinyin: "jiānbǎng" },
-                { english: "Ankle", chinese: "脚踝", pinyin: "jiǎohuái" },
-                { english: "Brain", chinese: "大脑", pinyin: "dànǎo" },
-                { english: "Lung", chinese: "肺", pinyin: "fèi" },
-                { english: "Heart", chinese: "心", pinyin: "xīn" },
-                { english: "Nails", chinese: "指甲", pinyin: "zhǐjia" },
-                { english: "Palm", chinese: "手掌", pinyin: "shǒuzhǎng" },
-                { english: "Stomach", chinese: "胃", pinyin: "wèi" },
-                { english: "Intestine", chinese: "肠", pinyin: "cháng" },
-                { english: "Small intestine", chinese: "小肠", pinyin: "xiǎocháng" },
-                { english: "Large intestine", chinese: "大肠", pinyin: "dàcháng" }
+                { english: "Finger", chinese: "手指", pinyin: "shǒuzhǐ" }
             ],
             farmAnimals: [
                 { english: "Puppy", chinese: "小狗", pinyin: "xiǎogǒu" },
@@ -258,102 +148,65 @@
                 { english: "Turkey", chinese: "火鸡", pinyin: "huǒjī" },
                 { english: "Rooster", chinese: "公鸡", pinyin: "gōngjī" },
                 { english: "Pig", chinese: "猪", pinyin: "zhū" },
-                { english: "Mouse", chinese: "老鼠", pinyin: "lǎoshǔ" },
-                { english: "Bird", chinese: "鸟", pinyin: "niǎo" },
-                { english: "Rat", chinese: "大鼠", pinyin: "dàshǔ" },
-                { english: "Mule", chinese: "骡", pinyin: "luó" },
-                { english: "Horse", chinese: "马", pinyin: "mǎ" },
-                { english: "Donkey", chinese: "驴", pinyin: "lǘ" },
-                { english: "Rabbit", chinese: "兔子", pinyin: "tùzi" },
-                { english: "Sheep", chinese: "羊", pinyin: "yáng" },
-                { english: "Goat", chinese: "山羊", pinyin: "shānyáng" }
+                { english: "Mouse", chinese: "老鼠", pinyin: "lǎoshǔ" }
             ],
             animals: [
-                { english: "Lion", chinese: "狮子", pinyin: "shīzi" },
                 { english: "Tiger", chinese: "老虎", pinyin: "lǎohǔ" },
+                { english: "Lion", chinese: "狮子", pinyin: "shīzi" },
                 { english: "Elephant", chinese: "大象", pinyin: "dàxiàng" },
                 { english: "Giraffe", chinese: "长颈鹿", pinyin: "chángjǐnglù" },
                 { english: "Monkey", chinese: "猴子", pinyin: "hóuzi" },
-                { english: "Zebra", chinese: "斑马", pinyin: "bānmǎ" },
-                { english: "Panda", chinese: "熊猫", pinyin: "xióngmāo" },
                 { english: "Bear", chinese: "熊", pinyin: "xióng" },
-                { english: "Kangaroo", chinese: "袋鼠", pinyin: "dàishǔ" },
-                { english: "Wolf", chinese: "狼", pinyin: "láng" },
+                { english: "Panda", chinese: "熊猫", pinyin: "xióngmāo" },
                 { english: "Fox", chinese: "狐狸", pinyin: "húlí" },
-                { english: "Deer", chinese: "鹿", pinyin: "lù" },
-                { english: "Fish", chinese: "鱼", pinyin: "yú" },
+                { english: "Wolf", chinese: "狼", pinyin: "láng" },
+                { english: "Zebra", chinese: "斑马", pinyin: "bānmǎ" },
+                { english: "Crocodile", chinese: "鳄鱼", pinyin: "èyú" },
                 { english: "Shark", chinese: "鲨鱼", pinyin: "shāyú" },
                 { english: "Whale", chinese: "鲸鱼", pinyin: "jīngyú" },
                 { english: "Dolphin", chinese: "海豚", pinyin: "hǎitún" },
-                { english: "Penguin", chinese: "企鹅", pinyin: "qì'é" },
-                { english: "Frog", chinese: "青蛙", pinyin: "qīngwā" },
-                { english: "Snake", chinese: "蛇", pinyin: "shé" },
-                { english: "Lizard", chinese: "蜥蜴", pinyin: "xīyì" },
-                { english: "Turtle", chinese: "乌龟", pinyin: "wūguī" },
-                { english: "Crocodile", chinese: "鳄鱼", pinyin: "èyú" },
-                { english: "Snail", chinese: "蜗牛", pinyin: "wōniú" },
-                { english: "Fly", chinese: "苍蝇", pinyin: "cāngyíng" },
-                { english: "Ant", chinese: "蚂蚁", pinyin: "mǎyǐ" }
+                { english: "Eagle", chinese: "老鹰", pinyin: "lǎoyīng" },
+                { english: "Owl", chinese: "猫头鹰", pinyin: "māotóuyīng" }
             ],
             foods: [
                 { english: "Rice", chinese: "米饭", pinyin: "mǐfàn" },
                 { english: "Noodles", chinese: "面条", pinyin: "miàntiáo" },
-                { english: "Dumpling", chinese: "饺子", pinyin: "jiǎozi" },
                 { english: "Bread", chinese: "面包", pinyin: "miànbāo" },
-                { english: "Egg", chinese: "鸡蛋", pinyin: "jīdàn" },
                 { english: "Soup", chinese: "汤", pinyin: "tāng" },
-                { english: "Beef", chinese: "牛肉", pinyin: "niúròu" },
-                { english: "Pork", chinese: "猪肉", pinyin: "zhūròu" },
-                { english: "Chicken", chinese: "鸡肉", pinyin: "jīròu" },
+                { english: "Salad", chinese: "沙拉", pinyin: "shālā" },
+                { english: "Cake", chinese: "蛋糕", pinyin: "dàngāo" },
+                { english: "Ice cream", chinese: "冰淇淋", pinyin: "bīngqílín" },
+                { english: "Chocolate", chinese: "巧克力", pinyin: "qiǎokèlì" },
+                { english: "Milk", chinese: "牛奶", pinyin: "niúnǎi" },
+                { english: "Water", chinese: "水", pinyin: "shuǐ" },
+                { english: "Juice", chinese: "果汁", pinyin: "guǒzhī" },
+                { english: "Tea", chinese: "茶", pinyin: "chá" },
+                { english: "Coffee", chinese: "咖啡", pinyin: "kāfēi" },
+                { english: "Egg", chinese: "鸡蛋", pinyin: "jīdàn" },
                 { english: "Fish", chinese: "鱼", pinyin: "yú" },
-                { english: "Salad", chinese: "沙拉", pinyin: "shā lā" },
-                { english: "Sandwich", chinese: "三明治", pinyin: "sānmíngzhì" },
-                { english: "Pizza", chinese: "比萨", pinyin: "bǐsà" },
-                { english: "Burger", chinese: "汉堡", pinyin: "hànbǎo" },
-                { english: "Fries", chinese: "薯条", pinyin: "shǔ tiáo" },
-                { english: "Sushi", chinese: "寿司", pinyin: "shòusī" },
-                { english: "Tofu", chinese: "豆腐", pinyin: "dòufu" },
-                { english: "Hotpot", chinese: "火锅", pinyin: "huǒguō" },
-                { english: "Baozi", chinese: "包子", pinyin: "bāozi" },
-                { english: "Steamed Bun", chinese: "馒头", pinyin: "mántou" },
-                { english: "Congee", chinese: "粥", pinyin: "zhōu" },
-                { english: "Soy Milk", chinese: "豆浆", pinyin: "dòujiāng" }
+                { english: "Meat", chinese: "肉", pinyin: "ròu" }
             ],
             houseItems: [
                 { english: "Chair", chinese: "椅子", pinyin: "yǐzi" },
                 { english: "Table", chinese: "桌子", pinyin: "zhuōzi" },
-                { english: "Sofa", chinese: "沙发", pinyin: "shāfā" },
                 { english: "Bed", chinese: "床", pinyin: "chuáng" },
+                { english: "Sofa", chinese: "沙发", pinyin: "shāfā" },
                 { english: "Lamp", chinese: "灯", pinyin: "dēng" },
                 { english: "Window", chinese: "窗户", pinyin: "chuānghù" },
                 { english: "Door", chinese: "门", pinyin: "mén" },
+                { english: "Kitchen", chinese: "厨房", pinyin: "chúfáng" },
+                { english: "Bathroom", chinese: "浴室", pinyin: "yùshì" },
+                { english: "Bedroom", chinese: "卧室", pinyin: "wòshì" },
+                { english: "Living room", chinese: "客厅", pinyin: "kètīng" },
                 { english: "Television", chinese: "电视", pinyin: "diànshì" },
-                { english: "Computer", chinese: "电脑", pinyin: "diànnǎo" },
-                { english: "Book", chinese: "书", pinyin: "shū" },
-                { english: "Pen", chinese: "笔", pinyin: "bǐ" },
-                { english: "Paper", chinese: "纸", pinyin: "zhǐ" },
-                { english: "Phone", chinese: "电话", pinyin: "diànhuà" },
-                { english: "Key", chinese: "钥匙", pinyin: "yàoshi" },
-                { english: "Clock", chinese: "时钟", pinyin: "shízhōng" },
-                { english: "Mirror", chinese: "镜子", pinyin: "jìngzi" },
-                { english: "Pillow", chinese: "枕头", pinyin: "zhěntou" },
-                { english: "Blanket", chinese: "毯子", pinyin: "tǎnzi" },
-                { english: "Curtain", chinese: "窗帘", pinyin: "chuānglián" },
                 { english: "Refrigerator", chinese: "冰箱", pinyin: "bīngxiāng" },
-                { english: "Air conditioner", chinese: "空调", pinyin: "kōngtiáo" },
-                { english: "Washing machine", chinese: "洗衣机", pinyin: "xǐyījī" }
+                { english: "Computer", chinese: "电脑", pinyin: "diànnǎo" },
+                { english: "Phone", chinese: "手机", pinyin: "shǒujī" },
+                { english: "Book", chinese: "书", pinyin: "shū" }
             ]
         };
 
-        // Global state for quiz
-        let currentCategory = [];
-        let shuffledWords = [];
-        let currentWordIndex = 0;
-        let score = 0;
-        let totalQuestions = 0;
-        let isAnswerChecked = false;
-
-        // DOM elements for Quiz
+        // DOM elements
         const categorySelection = document.getElementById('category-selection');
         const quizArea = document.getElementById('quiz-area');
         const englishWordDisplay = document.getElementById('english-word');
@@ -367,112 +220,137 @@
         const quizBackToCategoriesButton = document.getElementById('quiz-back-to-categories-button');
         const categoryButtons = document.querySelectorAll('.category-button');
 
-        // Helper function to remove tone marks from pinyin for easier comparison
-        function removePinyinTones(pinyin) {
-            return pinyin
-                .replace(/[āáǎà]/g, 'a')
-                .replace(/[ōóǒò]/g, 'o')
-                .replace(/[ēéěè]/g, 'e')
-                .replace(/[īíǐì]/g, 'i')
-                .replace(/[ūúǔù]/g, 'u')
-                .replace(/[ǖǘǚǜ]/g, 'v')
-                .replace(/[ü]/g, 'u');
+        // Game state variables
+        let currentCategory = [];
+        let currentWordIndex = 0;
+        let score = 0;
+        let totalQuestions = 0;
+        let isAnswerChecked = false;
+
+        // Function to shuffle an array
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Helper function to strip Pinyin tones
+        function stripPinyinTones(pinyin) {
+            // Remove tone numbers (e.g., xiang1jiao)
+            let stripped = pinyin.replace(/[1-5]/g, '');
+
+            // Replace accented vowels with plain vowels
+            stripped = stripped.replace(/ā|á|ǎ|à/g, 'a');
+            stripped = stripped.replace(/ē|é|ě|è/g, 'e');
+            stripped = stripped.replace(/ī|í|ǐ|ì/g, 'i');
+            stripped = stripped.replace(/ō|ó|ǒ|ò/g, 'o');
+            stripped = stripped.replace(/ū|ú|ǔ|ù/g, 'u');
+            stripped = stripped.replace(/ü|ǘ|ǚ|ǜ/g, 'v');
+            stripped = stripped.replace(/ń|ň|ǹ/g, 'n');
+            stripped = stripped.replace(/m̀/g, 'm');
+
+            return stripped;
+        }
+
+        // Function to update the appearance of the buttons based on their disabled state
+        function updateButtonStates() {
+            if (checkButton.disabled) {
+                checkButton.classList.remove('bg-gray-200', 'hover:bg-gray-300', 'text-gray-800', 'transform', 'hover:scale-105', 'transition-transform');
+                checkButton.classList.add('bg-gray-700', 'text-gray-500', 'cursor-not-allowed');
+            } else {
+                checkButton.classList.remove('bg-gray-700', 'text-gray-500', 'cursor-not-allowed');
+                checkButton.classList.add('bg-gray-200', 'hover:bg-gray-300', 'text-gray-800', 'transform', 'hover:scale-105', 'transition-transform');
+            }
+
+            if (nextButton.disabled) {
+                nextButton.classList.remove('bg-red-600', 'hover:bg-red-700', 'text-white', 'transform', 'hover:scale-105', 'transition-transform');
+                nextButton.classList.add('bg-gray-700', 'text-gray-500', 'cursor-not-allowed');
+            } else {
+                nextButton.classList.remove('bg-gray-700', 'text-gray-500', 'cursor-not-allowed');
+                nextButton.classList.add('bg-red-600', 'hover:bg-red-700', 'text-white', 'transform', 'hover:scale-105', 'transition-transform');
+            }
         }
 
         function loadCategory(category) {
-            currentCategory = vocabulary[category];
-            if (!currentCategory) {
-                console.error("Invalid category:", category);
-                return;
-            }
-            shuffledWords = [...currentCategory].sort(() => Math.random() - 0.5);
+            currentCategory = shuffle([...vocabulary[category]]);
             currentWordIndex = 0;
             score = 0;
-            totalQuestions = 0;
+            totalQuestions = currentCategory.length;
             isAnswerChecked = false;
 
-            categoryButtons.forEach(button => {
-                button.classList.remove('selected');
-                if (button.dataset.category === category) {
-                    button.classList.add('selected');
-                }
-            });
-            startQuiz();
-        }
-
-        function startQuiz() {
-            if (shuffledWords.length === 0) {
-                categorySelection.classList.remove('hidden');
-                quizArea.classList.add('hidden');
-                return;
-            }
             categorySelection.classList.add('hidden');
             quizArea.classList.remove('hidden');
-            updateScoreDisplay();
+
+            // Update category title
+            const categoryTitle = document.querySelector('h2');
+            categoryTitle.textContent = `${category.charAt(0).toUpperCase() + category.slice(1)} Quiz`;
+            
             displayCurrentWord();
+            updateScoreDisplay();
         }
 
         function displayCurrentWord() {
-            if (currentWordIndex >= shuffledWords.length) {
+            if (currentWordIndex >= currentCategory.length) {
+                // End of quiz
                 englishWordDisplay.textContent = "Quiz Finished!";
-                pinyinHintDisplay.textContent = "";
-                chineseInput.value = "";
-                chineseInput.disabled = true;
-                checkButton.disabled = true;
-                nextButton.disabled = true;
-                feedbackMessage.textContent = `You scored ${score} out of ${totalQuestions}!`;
-                feedbackMessage.classList.add('info');
-                correctAnswerDisplay.textContent = "";
-            } else {
-                const word = shuffledWords[currentWordIndex];
-                englishWordDisplay.textContent = word.english;
-                // No pinyin hint on first display
-                pinyinHintDisplay.textContent = "";
-                chineseInput.value = "";
-                chineseInput.disabled = false;
-                checkButton.disabled = false;
-                nextButton.disabled = true;
+                pinyinHintDisplay.textContent = `You scored ${score} out of ${totalQuestions}!`;
+                chineseInput.style.display = 'none';
+                checkButton.style.display = 'none';
+                nextButton.style.display = 'none';
                 feedbackMessage.textContent = "";
-                feedbackMessage.classList.remove('correct', 'incorrect', 'info');
                 correctAnswerDisplay.textContent = "";
-                isAnswerChecked = false;
-                chineseInput.focus();
+                return;
             }
+            const currentWord = currentCategory[currentWordIndex];
+            englishWordDisplay.textContent = currentWord.english;
+            pinyinHintDisplay.textContent = ""; // Hide the pinyin hint initially
+            chineseInput.value = "";
+            feedbackMessage.textContent = "";
+            feedbackMessage.classList.remove('correct', 'incorrect', 'warning');
+            correctAnswerDisplay.textContent = "";
+            checkButton.disabled = false;
+            nextButton.disabled = true;
+            chineseInput.focus();
+            updateButtonStates(); // Update button appearance
         }
 
         function checkAnswer() {
             if (isAnswerChecked) return;
+            const userAnswer = chineseInput.value.trim();
 
-            const userAnswer = chineseInput.value.trim().toLowerCase();
-            const currentWord = shuffledWords[currentWordIndex];
+            // Check if the input is empty
+            if (userAnswer === "") {
+                feedbackMessage.textContent = "Please enter an answer.";
+                feedbackMessage.classList.remove('correct', 'incorrect');
+                feedbackMessage.classList.add('warning');
+                return; // Exit the function if input is empty
+            }
+
+            const currentWord = currentCategory[currentWordIndex];
             
-            // Normalize pinyin for comparison
-            const correctPinyinWithTones = currentWord.pinyin.toLowerCase();
-            const correctPinyinWithoutTones = removePinyinTones(correctPinyinWithTones);
-            const correctChinese = currentWord.chinese.toLowerCase();
+            // Check against both Chinese characters and tone-less Pinyin
+            const isCorrect = userAnswer.toLowerCase() === currentWord.chinese.toLowerCase() || stripPinyinTones(userAnswer) === stripPinyinTones(currentWord.pinyin);
 
-            totalQuestions++;
-            isAnswerChecked = true;
-
-            // Check if user answer matches Chinese, pinyin with tones, or pinyin without tones
-            if (userAnswer === correctChinese || userAnswer === correctPinyinWithTones || userAnswer === correctPinyinWithoutTones) {
+            if (isCorrect) {
                 feedbackMessage.textContent = "Correct!";
+                feedbackMessage.classList.remove('incorrect', 'warning');
                 feedbackMessage.classList.add('correct');
-                feedbackMessage.classList.remove('incorrect');
                 score++;
-                correctAnswerDisplay.textContent = ""; // Clear correct answer display on correct guess
-                pinyinHintDisplay.textContent = `Pinyin: ${currentWord.pinyin}`; // Show pinyin on correct guess as a reward
             } else {
-                feedbackMessage.textContent = "Incorrect.";
+                feedbackMessage.textContent = "Incorrect!";
+                feedbackMessage.classList.remove('correct', 'warning');
                 feedbackMessage.classList.add('incorrect');
-                feedbackMessage.classList.remove('correct');
-                correctAnswerDisplay.textContent = `Correct answer: ${currentWord.chinese} (${currentWord.pinyin})`;
-                pinyinHintDisplay.textContent = `Pinyin: ${currentWord.pinyin}`; // Show pinyin hint on incorrect guess
+                correctAnswerDisplay.textContent = `The correct answer is ${currentWord.chinese} (${currentWord.pinyin})`;
+                pinyinHintDisplay.textContent = `Pinyin: ${currentWord.pinyin}`; // Reveal hint on incorrect guess
             }
 
             updateScoreDisplay();
             nextButton.disabled = false;
             checkButton.disabled = true;
+            isAnswerChecked = true;
+            updateButtonStates(); // Update button appearance
         }
 
         function nextWord() {
@@ -509,6 +387,9 @@
             categorySelection.classList.remove('hidden');
             quizArea.classList.add('hidden');
         });
+
+        // Initialize button states on page load
+        window.onload = updateButtonStates;
     </script>
 </body>
 </html>
